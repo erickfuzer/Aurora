@@ -1,4 +1,4 @@
-//! A janela inteira, desenhada só na memória. Com AURORA_SHOTS=pasta, cada cena vira um PNG.
+//! A janela inteira, desenhada só na memória. Com AURORA_SHOTS=pasta, cada cena vira um PNG em alta definição.
 
 use super::app::{App, Side};
 use super::capsule::View;
@@ -73,7 +73,9 @@ type Window = Harness<'static, App>;
 
 fn window(project: &Project) -> Window {
     let settings = project.root.parent().unwrap().join("ajustes.json");
-    let mut window = Harness::builder().with_size(vec2(1320.0, 860.0)).with_max_steps(40).wgpu().build_eframe(move |cc| App::new(&cc.egui_ctx, settings));
+    // O dobro dos pontos só quando alguém quer as imagens.
+    let scale = if std::env::var_os("AURORA_SHOTS").is_some() { 2.0 } else { 1.0 };
+    let mut window = Harness::builder().with_size(vec2(1320.0, 860.0)).with_pixels_per_point(scale).with_render_cursor(false).with_max_steps(40).wgpu().build_eframe(move |cc| App::new(&cc.egui_ctx, settings));
     window.state_mut().open_folder(&project.root);
     until(&mut window, "o Git responder", |app| app.git.snapshot.is_some());
     window
@@ -112,7 +114,11 @@ fn mostra_o_editor_e_os_paineis() {
     w.state_mut().open_file(&p.root.join("public/estilos.css"));
     w.state_mut().open_file(&p.root.join("src/Catalogo.php"));
     until(&mut w, "as marcas do Git", |app| app.active().is_some_and(|d| !d.changes.is_empty()));
+    w.state_mut().go_to(&p.root.join("src/Catalogo.php"), 17, 10);
     shot(&mut w, "editor");
+    w.state_mut().set_theme("claro");
+    shot(&mut w, "editor-claro");
+    w.state_mut().set_theme("grafite");
     w.state_mut().open_palette();
     shot(&mut w, "comando");
     w.state_mut().palette = None;
@@ -168,6 +174,8 @@ fn mostra_a_depuracao() {
     w.state_mut().debug_event(DebugEvent::Paused(Pause { frames, watches: vec![variable("count($ordenadas)", "int", "4", vec![])], held: "<h1>Olá</h1>".into() }));
     assert_eq!(w.state().capsule.view, View::Variables);
     shot(&mut w, "depuracao");
+    w.state_mut().set_theme("claro");
+    shot(&mut w, "depuracao-claro");
     let answer = w.state().claude_answer("depuracao");
     assert!(answer.contains("Parado em src/Catalogo.php, linha 18, em maisBrilhantes()") && answer.contains("$quantas = 3 (int)"), "{answer}");
 }

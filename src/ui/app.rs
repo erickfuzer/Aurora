@@ -748,7 +748,9 @@ impl App {
             ui.spacing_mut().item_spacing.x = 8.0;
             let size = vec2(32.0, 28.0);
             let button = |ui: &mut Ui, icon, big, tip: &str| widgets::icon_button_in(ui, icon, big, size, p.ink, p.tint, tip).clicked();
-            if button(ui, Icon::Close, 12.0, "Fechar") {
+            // Os três botões seguem o desenho do Plasma: setas para minimizar e maximizar, e o X num círculo.
+            ui.painter().circle_filled(buttons.right_center() - vec2(16.0, 0.0), 10.0, p.tint);
+            if button(ui, Icon::Close, 10.0, "Fechar") {
                 self.close_window();
             }
             if button(ui, if maximized { Icon::Restore } else { Icon::Maximize }, 12.0, if maximized { "Restaurar" } else { "Maximizar" }) {

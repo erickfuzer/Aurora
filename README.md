@@ -13,6 +13,7 @@ IDE **nativa** para Linux, simples e direta, sem WebView nem Electron. Editor, t
 <img src="docs/editor.png" alt="Aurora no tema grafite com um arquivo PHP aberto, a árvore de arquivos com marcas do Git e a cápsula de comandos na parte de baixo" width="760">
 <br><br>
 
+[![Site](https://img.shields.io/badge/Site-16171A?style=for-the-badge)](https://erickfuzer.github.io/Aurora/)
 [![Baixar](https://img.shields.io/badge/▶_Baixar-3F5F8F?style=for-the-badge)](https://github.com/erickfuzer/Aurora/releases/latest)
 
 </div>
