@@ -58,7 +58,7 @@ O [Claude Code](https://claude.com/claude-code) roda no terminal da Aurora. Em C
 
 ## Como instalar
 
-Precisa de uma placa de vídeo com Vulkan ou OpenGL e de um Linux de 64 bits com Wayland ou X11.
+Precisa de um Linux de 64 bits, com Wayland ou X11, e de uma placa de vídeo com Vulkan ou OpenGL. O pacote pronto pede a glibc 2.44 ou mais nova, como no Arch e no CachyOS atualizados. Em outros, compile pelo código.
 
 **Pacote pronto:** baixe o `aurora-linux-x86_64.tar.gz` em [Releases](https://github.com/erickfuzer/Aurora/releases/latest), extraia e rode:
 
