@@ -1,6 +1,6 @@
 [package]
 name = "aurora"
-version = "2.0.0"
+version = "1.0.0"
 edition = "2024"
 description = "IDE nativa para Linux em Rust e WGPU, com terminal, Git e autocompletar, sem WebView nem Electron"
 license = "MIT"

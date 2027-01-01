@@ -18,7 +18,7 @@ IDE **nativa** para Linux, simples e direta, sem WebView nem Electron. Editor, t
 </div>
 
 > [!NOTE]
-> A Aurora é a continuação da Sirius, que era feita em C# para Windows. Foi reescrita do zero em Rust, com a interface desenhada pela placa de vídeo.
+> A Aurora nasceu da Sirius, minha IDE em C# para Windows, mas é um programa novo: foi escrita do zero em Rust, para Linux, com a interface desenhada pela placa de vídeo.
 
 ## Funcionalidades
 

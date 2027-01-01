@@ -1,6 +1,6 @@
 # Aurora
 
-IDE nativa para Linux em Rust, com egui e WGPU. Continuação da Sirius (C#, Windows).
+IDE nativa para Linux em Rust, com egui e WGPU. Programa novo, com as ideias da Sirius (C#, Windows).
 
 ## Comandos
 
