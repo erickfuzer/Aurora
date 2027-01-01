@@ -1,0 +1,22 @@
+pub mod app;
+mod capsule;
+mod claude;
+mod colors;
+mod debug;
+mod editing;
+mod find;
+mod git_panel;
+pub mod icons;
+mod language;
+mod palette;
+mod picture;
+mod search_panel;
+mod settings_panel;
+mod sidebar;
+pub mod terminal;
+pub mod theme;
+#[cfg(test)]
+mod tests;
+mod updates;
+pub mod widgets;
+mod workspace;

@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Aurora
+GenericName=Editor de código
+Comment=Editar código, com terminal, Git e depuração
+Exec=@BIN@ %F
+Icon=aurora
+Terminal=false
+StartupNotify=true
+StartupWMClass=aurora
+Categories=Development;IDE;TextEditor;
+Keywords=código;editor;ide;texto;programar;
+MimeType=@TYPES@
+Actions=nova;
+
+[Desktop Action nova]
+Name=Abrir outra janela
+Exec=@BIN@ --nova

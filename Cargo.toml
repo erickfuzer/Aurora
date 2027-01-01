@@ -1,0 +1,43 @@
+[package]
+name = "aurora"
+version = "2.0.0"
+edition = "2024"
+description = "IDE nativa para Linux em Rust e WGPU, com terminal, Git e autocompletar, sem WebView nem Electron"
+license = "MIT"
+repository = "https://github.com/erickfuzer/Aurora"
+
+[dependencies]
+alacritty_terminal = "0.26.0"
+base64 = "0.22"
+eframe = { version = "0.38.1", default-features = false, features = ["wgpu", "wayland", "x11", "default_fonts"] }
+fancy-regex = "0.22.0"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico"] }
+notify = "9.0.1"
+open = "5.4.5"
+regex = "1.13.2"
+resvg = { version = "0.51.0", default-features = false, features = ["text", "system-fonts"] }
+rfd = "0.18.0"
+roxmltree = "0.21"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.158", features = ["preserve_order"] }
+sha2 = "0.11.3"
+syntect = { version = "5.3.0", default-features = false, features = ["default-fancy"] }
+trash = "5.4.2"
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+unicode-width = "0.2.3"
+
+[dev-dependencies]
+egui_kittest = { version = "0.38", features = ["wgpu", "eframe"] }
+tempfile = "3"
+
+# As dependências otimizadas mantêm o editor fluido mesmo no cargo run.
+[profile.dev]
+debug = "line-tables-only"
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+[profile.release]
+lto = "thin"
+strip = true
+panic = "unwind"
