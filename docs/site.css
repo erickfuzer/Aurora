@@ -164,9 +164,9 @@ h1 { margin: 22px auto 0; max-width: 13em; font-size: clamp(44px, 7.6vw, 108px);
 .win-name img { width: 1.5em; height: 1.5em; }
 .win-name b { color: var(--ink); font-weight: 600; }
 .win-search { padding: .22em 1em; width: 25em; border-radius: 1em; background: var(--tint); color: var(--muted); font-size: .92em; }
-.win-controls { display: flex; justify-content: flex-end; align-items: center; gap: 1.5em; }
+.win-controls { display: flex; justify-content: flex-end; align-items: center; gap: .85em; }
 .win-controls svg { width: .82em; height: .82em; fill: none; stroke: var(--muted); stroke-width: 1.1; }
-.win-controls .win-settings { width: .94em; height: .87em; }
+.win-controls .win-settings { width: .94em; height: .87em; margin-right: .5em; }
 .win-controls .win-close { width: 1.35em; height: 1.35em; stroke-width: 1.4; }
 .win-close circle { fill: var(--tint); stroke: none; }
 .win-body { display: grid; grid-template-columns: 11em 1fr; height: 35.5em; padding: 0 .55em .55em 0; }

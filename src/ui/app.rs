@@ -745,11 +745,11 @@ impl App {
 
         let buttons = Rect::from_min_max(pos2(rect.right() - 168.0, rect.top()), rect.max - vec2(6.0, 0.0));
         ui.scope_builder(UiBuilder::new().max_rect(buttons).layout(egui::Layout::right_to_left(egui::Align::Center)), |ui| {
-            ui.spacing_mut().item_spacing.x = 8.0;
-            let size = vec2(32.0, 28.0);
+            ui.spacing_mut().item_spacing.x = 2.0;
+            let size = vec2(26.0, 26.0);
             let button = |ui: &mut Ui, icon, big, tip: &str| widgets::icon_button_in(ui, icon, big, size, p.ink, p.tint, tip).clicked();
             // Os três botões seguem o desenho do Plasma: setas para minimizar e maximizar, e o X num círculo.
-            ui.painter().circle_filled(buttons.right_center() - vec2(16.0, 0.0), 10.0, p.tint);
+            ui.painter().circle_filled(buttons.right_center() - vec2(13.0, 0.0), 10.0, p.tint);
             if button(ui, Icon::Close, 10.0, "Fechar") {
                 self.close_window();
             }
@@ -759,6 +759,7 @@ impl App {
             if button(ui, Icon::Minimize, 12.0, "Minimizar") {
                 ui.send_viewport_cmd(ViewportCommand::Minimized(true));
             }
+            ui.add_space(8.0);
             if button(ui, Icon::Sliders, 15.0, "Configurações (Ctrl ,)") {
                 self.toggle_settings(None);
             }
